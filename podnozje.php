@@ -9,6 +9,48 @@
                     <a href="https://instagram.com" target="_blank"><img src="instagram.png" alt=""></a>
                     <a href="https://linkedin.com" target="_blank"><img src="linkedin.png" alt=""></a>
                 </div>
+
+                <?php
+$dan = (int) date("N");
+$sat = (int) date("G");
+
+if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
+    $poruka = "Otvoreno – radimo do 16:00";
+    $klasa = "otvoreno";
+} elseif ($dan === 6 && $sat >= 9 && $sat < 13) {
+    $poruka = "Otvoreno – radimo do 13:00";
+    $klasa = "otvoreno";
+} else {
+    $poruka = "Zatvoreno";
+    $klasa = "zatvoreno";
+}
+?>
+
+<p class="<?php echo $klasa; ?>"><?php echo $poruka; ?></p>
+
+<table class="tablica-radno-vrijeme">
+    <thead>
+        <tr>
+            <th>Dan u tjednu</th>
+            <th>Radno vrijeme</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="<?php echo ($dan >= 1 && $dan <= 5) ? 'danas' : ''; ?>">
+            <td>Ponedjeljak – Petak</td>
+            <td>08:00 – 16:00</td>
+        </tr>
+        <tr class="<?php echo ($dan === 6) ? 'danas' : ''; ?>">
+            <td>Subota</td>
+            <td>09:00 – 13:00</td>
+        </tr>
+        <tr class="<?php echo ($dan === 7) ? 'danas' : ''; ?>">
+            <td>Nedjelja</td>
+            <td>Zatvoreno</td>
+        </tr>
+    </tbody>
+</table>
+
             </div>
             <div class="footer-kolona">
                 <h4>Newsletter</h4>
