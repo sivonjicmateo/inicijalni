@@ -39,6 +39,46 @@ include "zaglavlje.php";
                 <a href="blog.html" class="gumb">Saznaj više</a>
             </div>
         </div>
+        <?php $ocjena = 5; ?>
+<blockquote>
+    <p>Brzo su riješili problem s mrežom u uredu.</p>
+    <p><?php
+    for ($i = 1; $i <= 5; $i++) {
+        if ($i <= $ocjena) {
+            echo "★";
+        } else {
+            echo "☆";
+        }
+    }
+    ?> — Marina, računovodstvo</p>
+</blockquote>
+<?php $ocjena = 1; ?>
+<blockquote>
+    <p>Problem nije riješen.</p>
+    <p><?php
+    for ($i = 1; $i <= 5; $i++) {
+        if ($i <= $ocjena) {
+            echo "★";
+        } else {
+            echo "☆";
+        }
+    }
+    ?> — Ivan Juraj, programiranje</p>
+</blockquote>
+<?php $ocjena = 3; ?>
+<blockquote>
+    <p>Nedovršeno.</p>
+    <p><?php
+    for ($i = 1; $i <= 5; $i++) {
+        if ($i <= $ocjena) {
+            echo "★";
+        } else {
+            echo "☆";
+        }
+    }
+    ?> — Jurica, dizajn</p>
+</blockquote>
+
     </div>
 
     <?php include "podnozje.php"; ?>
