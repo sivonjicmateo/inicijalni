@@ -103,6 +103,27 @@ $usluga3_ukupno = $usluga3_cijena + $usluga3_pdv;
             <br>
             <a href="kontakt.html" class="gumb">Zatražite ponudu</a>
         </div>
+
+        <?php
+const CIJENA_PO_RACUNALU = 12;
+const POPUST = 0.10;
+const PRAG_POPUSTA = 20;
+?>
+<table>
+    <tr><th>Broj računala</th><th>Mjesečno</th></tr>
+<?php
+for ($racunala = 5; $racunala <= 50; $racunala += 5) {
+    $iznos = $racunala * CIJENA_PO_RACUNALU;
+    $klasa = "";
+    if ($racunala >= PRAG_POPUSTA) {
+        $iznos = $iznos * (1 - POPUST);
+        $klasa = ' class="popust"';
+    }
+    echo "<tr$klasa><td>$racunala</td><td>" . number_format($iznos, 2, ",", ".") . " €</td></tr>";
+}
+?>
+</table>
+
     </div>
 
     <footer>
