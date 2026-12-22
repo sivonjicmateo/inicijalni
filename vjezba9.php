@@ -32,5 +32,26 @@ $r = a(5);
 var_dump($r);
 echo "<br>b(b(3)) = " . b(b(3)) . "<br>";
 
+
+
+function ukupnoSPdv($cijena, $stopa = 0.25) {
+    return $cijena * (1 + $stopa);
+}
+
+function trajanje($minute) {
+    $sati = intdiv($minute, 60);
+    $ostMin = $minute % 60;
+    if ($sati == 0) {
+        return "$ostMin min";
+    }
+    return "$sati h $ostMin min";
+}
+
+echo "<br>";
+echo "ukupnoSPdv(100): " . ukupnoSPdv(100) . "<br>";
+echo "ukupnoSPdv(100, 0.13): " . ukupnoSPdv(100, 0.13) . "<br>";
+echo "trajanje(135): " . trajanje(135) . "<br>";
+echo "trajanje(45): " . trajanje(45) . "<br>";
+
 ?>
 
