@@ -41,7 +41,7 @@ $tvrtka["email"] = "info@tvrtka.hr";
 foreach ($tvrtka as $kljuc => $vrijednost) {
     echo "$kljuc: $vrijednost<br>";
 }
-
+echo "<br>";
 
 $usluge = [
     ["naziv" => "Procjena rizika", "cijena" => 450],
@@ -61,12 +61,12 @@ foreach ($usluge as $usluga) {
     if ($usluga["cijena"] < 500) {
         $ispod500++;
     }
-
+}
 echo "Zbroj cijena: " . $zbroj . " €<br>";
 echo "Najskuplja usluga: " . $najskuplja["naziv"] . " (" . $najskuplja["cijena"] . " €)<br>";
 echo "Broj usluga ispod 500 €: " . $ispod500 . "<br>";
-}
 
+echo "<br>";
 
 $ocjene = [4, 5, 3, 5, 2];
 $prosjek = array_sum($ocjene) / count($ocjene);
