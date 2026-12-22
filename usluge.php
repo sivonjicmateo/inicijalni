@@ -32,7 +32,10 @@ $trenutnaStranica = "usluge.php";
 </head>
 <body>
 
-    <?php include "dijelovi/zaglavlje.php"; ?>
+    <?php include "dijelovi/zaglavlje.php"; 
+    require_once "dijelovi/funkcije.php";
+    ?>
+    
 
     <div class="kontejner">
         <div class="kartica">

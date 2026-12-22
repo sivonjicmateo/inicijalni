@@ -1,6 +1,7 @@
 <?php
 $naslovStranice = "Početna stranica"; 
 include "dijelovi/zaglavlje.php"; 
+require_once "dijelovi/funkcije.php";
 ?>
 
 <!DOCTYPE html>
@@ -81,7 +82,7 @@ include "dijelovi/zaglavlje.php";
 
     </div>
 
-    <?php include "podnozje.php"; ?>
+    <?php include "dijelovi/podnozje.php"; ?>
 
 </body>
 </html>
