@@ -1,7 +1,6 @@
 <?php
 // TSD-4RT | MS | 22. 12. 2026.
-const PDV = 0.25;
-
+require_once "dijelovi/funkcije.php";
 
 $usluge = [
     [
@@ -32,10 +31,7 @@ $trenutnaStranica = "usluge.php";
 </head>
 <body>
 
-    <?php include "dijelovi/zaglavlje.php"; 
-    require_once "dijelovi/funkcije.php";
-    ?>
-    
+    <?php include "dijelovi/zaglavlje.php"; ?>
 
     <div class="kontejner">
         <div class="kartica">
@@ -56,16 +52,16 @@ $trenutnaStranica = "usluge.php";
                     <?php
                     $ukupniZbroj = 0;
                     foreach ($usluge as $usluga) {
-                        $iznosPdv = $usluga["cijena"] * PDV;
-                        $ukupno = $usluga["cijena"] + $iznosPdv;
+                        $ukupno = cijenaSPdv($usluga["cijena"]);
+                        $iznosPdv = $ukupno - $usluga["cijena"];
                         $ukupniZbroj += $ukupno;
 
                         echo "<tr>";
                         echo "<td><strong>{$usluga['naziv']}</strong></td>";
                         echo "<td>{$usluga['opis']}</td>";
-                        echo "<td>" . number_format($usluga["cijena"], 2, ",", ".") . " €</td>";
-                        echo "<td>" . number_format($iznosPdv, 2, ",", ".") . " €</td>";
-                        echo "<td>" . number_format($ukupno, 2, ",", ".") . " €</td>";
+                        echo "<td>" . formatirajCijenu($usluga["cijena"]) . "</td>";
+                        echo "<td>" . formatirajCijenu($iznosPdv) . "</td>";
+                        echo "<td>" . formatirajCijenu($ukupno) . "</td>";
                         echo "</tr>";
                     }
                     ?>
@@ -73,7 +69,7 @@ $trenutnaStranica = "usluge.php";
             </table>
 
             <p><strong>Ukupan broj usluga:</strong> <?php echo count($usluge); ?></p>
-            <p><strong>Zbroj ukupnih cijena s PDV-om:</strong> <?php echo number_format($ukupniZbroj, 2, ",", "."); ?> €</p>
+            <p><strong>Zbroj ukupnih cijena s PDV-om:</strong> <?php echo formatirajCijenu($ukupniZbroj); ?></p>
             <p>Cijene ažurirane: <?php echo date("j. n. Y."); ?></p>
 
             <br>
@@ -81,24 +77,24 @@ $trenutnaStranica = "usluge.php";
         </div>
 
         <?php
-const CIJENA_PO_RACUNALU = 12;
-const POPUST = 0.10;
-const PRAG_POPUSTA = 20;
-?>
-<table>
-    <tr><th>Broj računala</th><th>Mjesečno</th></tr>
-<?php
-for ($racunala = 5; $racunala <= 50; $racunala += 5) {
-    $iznos = $racunala * CIJENA_PO_RACUNALU;
-    $klasa = "";
-    if ($racunala >= PRAG_POPUSTA) {
-        $iznos = $iznos * (1 - POPUST);
-        $klasa = ' class="popust"';
-    }
-    echo "<tr$klasa><td>$racunala</td><td>" . number_format($iznos, 2, ",", ".") . " €</td></tr>";
-}
-?>
-</table>
+        const CIJENA_PO_RACUNALU = 12;
+        const POPUST = 0.10;
+        const PRAG_POPUSTA = 20;
+        ?>
+        <table>
+            <tr><th>Broj računala</th><th>Mjesečno</th></tr>
+            <?php
+            for ($racunala = 5; $racunala <= 50; $racunala += 5) {
+                $iznos = $racunala * CIJENA_PO_RACUNALU;
+                $klasa = "";
+                if ($racunala >= PRAG_POPUSTA) {
+                    $iznos = $iznos * (1 - POPUST);
+                    $klasa = ' class="popust"';
+                }
+                echo "<tr$klasa><td>$racunala</td><td>" . formatirajCijenu($iznos) . "</td></tr>";
+            }
+            ?>
+        </table>
 
     </div>
 
@@ -125,17 +121,17 @@ for ($racunala = 5; $racunala <= 50; $racunala += 5) {
         </div>
         <div class="kopirajt">© 2026 CyberShield Croatia. Sva prava pridržana.</div>
         <?php
-// TSD-4RT | MS | 27.10.2026.
+        // TSD-4RT | MS | 27.10.2026.
 
-$godinaOsnutka = 2019;
-$x = date("Y") - $godinaOsnutka;
-echo "Na tržištu od 2019. — već " . $x . " godina<br><br>";
+        $godinaOsnutka = 2019;
+        $x = date("Y") - $godinaOsnutka;
+        echo "Na tržištu od 2019. — već " . $x . " godina<br><br>";
 
-$email = " Info@SigurnaMreza.HR ";
-$cisti_email = strtolower(trim($email));
+        $email = " Info@SigurnaMreza.HR ";
+        $cisti_email = strtolower(trim($email));
 
-echo "<a href='mailto:" . $cisti_email . "'>" . $cisti_email . "</a>";
-?>
+        echo "<a href='mailto:" . $cisti_email . "'>" . $cisti_email . "</a>";
+        ?>
 
     </footer>
 
