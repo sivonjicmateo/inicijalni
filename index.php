@@ -1,6 +1,6 @@
 <?php
 $naslovStranice = "Početna stranica"; 
-include "zaglavlje.php"; 
+include "dijelovi/zaglavlje.php"; 
 ?>
 
 <!DOCTYPE html>

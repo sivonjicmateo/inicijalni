@@ -1,5 +1,7 @@
 
+
 <a style="color: red;">A1</a><br>
+<?php $trenutnaStranica = "vjezba5.php";?>
 <?php
 var_dump(7 / 2);
 echo "<br>";
