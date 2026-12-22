@@ -53,5 +53,16 @@ echo "ukupnoSPdv(100, 0.13): " . ukupnoSPdv(100, 0.13) . "<br>";
 echo "trajanje(135): " . trajanje(135) . "<br>";
 echo "trajanje(45): " . trajanje(45) . "<br>";
 
+
+$brojac = 5;
+function povecaj($brojac) {
+    $brojac++;
+    return $brojac;
+}
+
+echo "<br>";
+echo "povecaj(\$brojac): " . povecaj($brojac) . "<br>";
+echo "Vanjski \$brojac: " . $brojac . "<br>";
+
 ?>
 
