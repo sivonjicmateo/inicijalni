@@ -67,7 +67,7 @@ echo "Najskuplja usluga: " . $najskuplja["naziv"] . " (" . $najskuplja["cijena"]
 echo "Broj usluga ispod 500 €: " . $ispod500 . "<br>";
 }
 
-// B3 — Funkcije za nizove
+
 $ocjene = [4, 5, 3, 5, 2];
 $prosjek = array_sum($ocjene) / count($ocjene);
 echo "Prosjek: " . number_format($prosjek, 2, ",", ".") . "<br>";
